@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#fff3d9">
+    <meta name="description" content="Продуктовый беспредел — веселая аркада!">
+    <title>Продуктовый беспредел</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-wrapper">
+
+        <!-- Верхняя панель -->
+        <header class="top-bar">
+            <div class="brand">
+                <span class="brand-icon">🛒</span>
+                <div>
+                    <div class="brand-title">ПРОДУКТОВЫЙ</div>
+                    <div class="brand-subtitle">БЕСПРЕДЕЛ!</div>
+                </div>
+            </div>
+
+            <button class="sound-button" id="soundButton" aria-label="Звук">
+                🔊
+            </button>
+        </header>
+
+        <!-- Игровая область -->
+        <main class="game-container">
+
+            <div class="game-hud">
+                <div class="hud-card score-card">
+                    <span class="hud-label">ОЧКИ</span>
+                    <span class="hud-value" id="score">0</span>
+                </div>
+
+                <div class="hud-card level-card">
+                    <span class="hud-label">УРОВЕНЬ</span>
+                    <span class="hud-value" id="level">1</span>
+                </div>
+
+                <div class="hud-card lives-card">
+                    <span class="hud-label">ЖИЗНИ</span>
+                    <span class="hud-value" id="lives">❤️❤️❤️</span>
+                </div>
+            </div>
+
+            <canvas id="gameCanvas"></canvas>
+
+            <!-- Активные бонусы -->
+            <div class="active-bonuses" id="activeBonuses"></div>
+
+            <!-- Подсказка -->
+            <div class="game-hint" id="gameHint">
+                👆 Удерживай экран, чтобы стрелять!
+            </div>
+
+            <!-- Стартовый экран -->
+            <div class="screen start-screen active" id="startScreen">
+                <div class="screen-content">
+                    <div class="mascot">🥕</div>
+                    <h1>ПРОДУКТОВЫЙ<br><span>БЕСПРЕДЕЛ!</span></h1>
+                    <p class="screen-description">
+                        Останови продуктовый хаос!<br>
+                        Стреляй по падающим продуктам<br>
+                        и собирай бонусы!
+                    </p>
+
+                    <div class="instructions">
+                        <div>🎯 Уничтожай продукты</div>
+                        <div>❤️ Собирай дополнительные жизни</div>
+                        <div>⚡ Получай усиления</div>
+                    </div>
+
+                    <button class="main-button" id="startButton">
+                        НАЧАТЬ ИГРУ 🚀
+                    </button>
+
+                    <div class="best-score">
+                        РЕКОРД: <span id="startBestScore">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Пауза -->
+            <div class="screen" id="pauseScreen">
+                <div class="screen-content">
+                    <div class="mascot">⏸️</div>
+                    <h2>ПЕРЕДЫШКА!</h2>
+                    <p>Продукты пока подождут.</p>
+                    <button class="main-button" id="resumeButton">
+                        ПРОДОЛЖИТЬ ▶
+                    </button>
+                    <button class="secondary-button" id="restartPauseButton">
+                        Начать заново
+                    </button>
+                </div>
+            </div>
+
+            <!-- Поражение -->
+            <div class="screen" id="gameOverScreen">
+                <div class="screen-content">
+                    <div class="mascot" id="gameOverMascot">🥴</div>
+                    <h2>ИГРА ОКОНЧЕНА!</h2>
+
+                    <div class="final-score">
+                        <span class="final-score-label">ТВОЙ РЕЗУЛЬТАТ</span>
+                        <span id="finalScore">0</span>
+                    </div>
+
+                    <div class="record-message" id="recordMessage"></div>
+
+                    <div class="reward-box">
+                        <div class="reward-title">🎁 ТВОЯ НАГРАДА</div>
+                        <div class="reward-name" id="rewardName">Стикер</div>
+                        <div class="reward-description" id="rewardDescription">
+                            Ты отлично постарался!
+                        </div>
+
+                        <div class="promo-container" id="promoContainer">
+                            <div class="promo-code" id="promoCode">
+                                FRUIT000
+                            </div>
+                            <button class="copy-button" id="copyButton">
+                                📋 КОПИРОВАТЬ
+                            </button>
+                        </div>
+                    </div>
+
+                    <button class="main-button" id="restartButton">
+                        ЕЩЁ РАЗ! 🔥
+                    </button>
+
+                    <button class="secondary-button" id="menuButton">
+                        В главное меню
+                    </button>
+                </div>
+            </div>
+
+            <!-- Кнопка паузы -->
+            <button class="pause-button" id="pauseButton" aria-label="Пауза">
+                ⏸
+            </button>
+
+        </main>
+
+        <!-- Нижняя панель -->
+        <footer class="bottom-bar">
+            <div class="footer-item">
+                <span>🍅</span> Лови момент!
+            </div>
+            <div class="footer-item">
+                <span>⭐</span> Бей рекорды!
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
